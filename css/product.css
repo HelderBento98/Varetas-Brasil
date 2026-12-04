@@ -533,3 +533,21 @@
 }
 .reach-tip i { color: var(--gold-dark); margin-right: 4px; }
 .reach-tip a { color: var(--primary-green); font-weight: 700; text-decoration: underline; }
+
+/* Ícones próprios nas páginas internas */
+.feature-list .ico {
+    width: 18px;
+    height: 18px;
+    color: var(--gold-dark);
+    stroke-width: 2.4;
+    margin-top: 3px;
+}
+.spec-card .ico {
+    display: block;
+    width: 34px;
+    height: 34px;
+    color: var(--gold);
+    stroke-width: 1.5;
+    margin-bottom: 14px;
+}
+.reach-tip .ico { color: var(--gold-dark); margin-right: 4px; font-size: 1.1em; }

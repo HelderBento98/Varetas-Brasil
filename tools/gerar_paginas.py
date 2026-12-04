@@ -142,7 +142,7 @@ def gerar_produto(p):
         medidas = f"""
                     <h2>Medidas disponíveis</h2>
                     <ul class="size-chips">{chips}</ul>"""
-    indicada = "".join(f'<li><i class="fa-solid fa-circle-check"></i> {e(x)}</li>' for x in p["indicada"])
+    indicada = "".join(f'<li><svg class="ico" aria-hidden="true" focusable="false"><use href="img/icones.svg#check"/></svg> {e(x)}</li>' for x in p["indicada"])
     paragrafos = "\n".join(f"                    <p>{e(t)}</p>" for t in p["texto"])
     rel = "\n".join(card_relacionado(BY[s]) for s in p["relacionados"])
 
@@ -294,7 +294,7 @@ def gerar_guia():
 def gerar_publico(arquivo, titulo, h1, descricao, lead, blocos, msg, destaques):
     nav, bc = breadcrumb([("Home", "index.html"), (h1, None)])
     cards = "\n".join(f"""                <div class="spec-card reveal">
-                    <i class="{ic}"></i>
+                    <svg class="ico" aria-hidden="true" focusable="false"><use href="img/icones.svg#{ic}"/></svg>
                     <h4>{e(t)}</h4>
                     <p>{e(d)}</p>
                 </div>""" for ic, t, d in blocos)
@@ -351,10 +351,10 @@ def main():
         "Varetas e ponteiras para prefeituras, SAAEs e autarquias de saneamento",
         "Fornecimento direto de fábrica de varetas em aço cromo-silício, ponteiras e acessórios para prefeituras, SAAEs, DAEs e autarquias de saneamento.",
         "Somos fabricantes em Sertãozinho/SP e vendemos direto, sem intermediários. Enviamos proposta formal com a descrição técnica de cada item para compor o seu processo de compra.",
-        [("fa-solid fa-file-signature", "Proposta formal", "Descrição técnica de cada item, com material, diâmetro e comprimento."),
-         ("fa-solid fa-industry", "Direto da fábrica", "Sem intermediários entre a produção e o órgão comprador."),
-         ("fa-solid fa-ruler-combined", "Sob medida", "Diâmetros e comprimentos conforme a especificação do termo de referência."),
-         ("fa-solid fa-truck-fast", "Todo o Brasil", "Envio para qualquer município.")],
+        [("documento", "Proposta formal", "Descrição técnica de cada item, com material, diâmetro e comprimento."),
+         ("fabrica", "Direto da fábrica", "Sem intermediários entre a produção e o órgão comprador."),
+         ("paquimetro", "Sob medida", "Diâmetros e comprimentos conforme a especificação do termo de referência."),
+         ("caminhao", "Todo o Brasil", "Envio para qualquer município.")],
         "Olá! Sou de um órgão público / SAAE e gostaria de uma proposta de varetas e ponteiras.",
         ["kit-completo-de-varetas", "kit-acessorios-varetas", "ponta-serra-copo-raizes-p1"]))
     feitos.append(gerar_publico(
@@ -363,10 +363,10 @@ def main():
         "Varetas e ponteiras para desentupidoras",
         "Varetas em aço cromo-silício, ponteiras e acessórios direto da fábrica para desentupidoras e profissionais de desobstrução de esgoto.",
         "Equipamento de fábrica para quem vive de desentupimento: varetas em aço cromo-silício, 16 modelos de ponteiras e peças de reposição, com envio para todo o Brasil.",
-        [("fa-solid fa-shield-halved", "Feito para uso diário", "Varetas em aço cromo-silício, engates em aço 1045 temperado e revenido."),
-         ("fa-solid fa-screwdriver-wrench", "Reposição", "Engates, chaves e ponteiras avulsos para manter a frota rodando."),
-         ("fa-solid fa-headset", "Suporte técnico", "Indicamos a ponteira certa para cada tipo de obstrução."),
-         ("fa-solid fa-truck-fast", "Todo o Brasil", "Envio rápido para qualquer cidade.")],
+        [("vareta", "Feito para uso diário", "Varetas em aço cromo-silício, engates em aço 1045 temperado e revenido."),
+         ("engate", "Reposição", "Engates, chaves e ponteiras avulsos para manter a frota rodando."),
+         ("atendimento", "Suporte técnico", "Indicamos a ponteira certa para cada tipo de obstrução."),
+         ("caminhao", "Todo o Brasil", "Envio rápido para qualquer cidade.")],
         "Olá! Tenho uma desentupidora e gostaria de um orçamento de varetas e ponteiras.",
         ["kit-completo-de-varetas", "ponta-sem-fim-p4", "engate-tipo-t-em2"]))
     print("\n".join(feitos))

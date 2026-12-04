@@ -1858,3 +1858,70 @@ footer {
     .best-prev { left: 0; }
     .best-next { right: 0; }
 }
+
+/* =====================================================================
+   Ícones próprios (img/icones.svg) — traço, herdam a cor do texto
+   ===================================================================== */
+.ico {
+    width: 1em;
+    height: 1em;
+    display: inline-block;
+    flex: none;
+    vertical-align: -0.15em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    overflow: visible;
+}
+
+.hero-note .ico { color: var(--gold-dark); margin-right: 6px; font-size: 1.15em; }
+
+.benefit-item .ico {
+    font-size: 1.6rem;
+    color: var(--gold-dark);
+    transition: var(--transition);
+}
+.benefit-item:hover .ico { transform: translateY(-3px); color: var(--gold); }
+
+.diff-item .ico {
+    width: 72px;
+    height: 72px;
+    padding: 19px;
+    border-radius: 50%;
+    color: var(--gold);
+    background: rgba(192, 158, 121, 0.12);
+    border: 1px solid rgba(192, 158, 121, 0.35);
+    margin-bottom: 22px;
+    stroke-width: 1.5;
+    transition: transform 0.35s var(--ease-spring), color 0.3s var(--ease-out), background 0.3s var(--ease-out);
+}
+.diff-item:hover .ico { transform: scale(1.08); color: var(--deep-green); background: var(--gold); }
+
+.app-icon .ico {
+    width: 36px;
+    height: 36px;
+    color: var(--gold);
+    stroke-width: 1.5;
+    transition: color 0.35s var(--ease-out);
+}
+.app-card:hover .app-icon .ico { color: var(--white); }
+
+.buyer-card > .ico:first-child { width: 34px; height: 34px; color: var(--gold); stroke-width: 1.5; }
+
+/* Diferenciais: 6 itens em grade 3 x 2 (antes 5 + 1 sobrando) */
+.diff-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 980px;
+    margin: 0 auto;
+}
+.diff-grid .diff-item { max-width: none; }
+@media (max-width: 900px) {
+    .diff-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+}
+@media (max-width: 520px) {
+    .diff-grid { grid-template-columns: 1fr; }
+}
