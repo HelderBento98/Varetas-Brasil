@@ -1927,5 +1927,5 @@ footer {
 }
 
 /* Atalhos por comprador (ficaram no lugar do carrossel "Os mais pedidos") */
-.buyer-strip { background: var(--cream); padding: 0 0 72px; margin-top: -24px; }
+.buyer-strip { background: var(--cream); padding: 8px 0 80px; }
 .buyer-strip .buyer-grid { margin-top: 0; }
