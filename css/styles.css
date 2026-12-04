@@ -1929,3 +1929,11 @@ footer {
 /* Atalhos por comprador (ficaram no lugar do carrossel "Os mais pedidos") */
 .buyer-strip { background: var(--cream); padding: 8px 0 80px; }
 .buyer-strip .buyer-grid { margin-top: 0; }
+
+/* Foto do topo inteira, sem corte (antes 520px fixos cortavam a imagem quadrada) */
+.hero-image img {
+    height: auto;
+    aspect-ratio: 1 / 1;
+    max-height: 600px;
+    object-fit: cover;
+}
