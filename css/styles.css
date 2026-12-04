@@ -1925,3 +1925,7 @@ footer {
 @media (max-width: 520px) {
     .diff-grid { grid-template-columns: 1fr; }
 }
+
+/* Atalhos por comprador (ficaram no lugar do carrossel "Os mais pedidos") */
+.buyer-strip { background: var(--cream); padding: 0 0 72px; margin-top: -24px; }
+.buyer-strip .buyer-grid { margin-top: 0; }
