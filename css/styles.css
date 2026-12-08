@@ -1936,3 +1936,27 @@ footer {
     max-height: 600px;
     object-fit: cover;
 }
+
+/* Diferenciais: fileira única em carrossel infinito */
+.diff-carousel { position: relative; max-width: 1080px; margin: 0 auto; padding: 0 56px; }
+.diff-viewport { overflow: hidden; padding: 12px 0; touch-action: pan-y; cursor: grab; }
+.diff-viewport.dragging { cursor: grabbing; }
+.diff-track { display: flex; gap: 24px; will-change: transform; }
+.diff-track .diff-item { flex: 0 0 calc((100% - 48px) / 3); max-width: none; user-select: none; }
+.diff-track .diff-item:hover { transform: none; }
+.diff-nav {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(192,158,121,0.12); border: 1px solid rgba(192,158,121,0.45);
+    color: var(--gold); cursor: pointer; transition: background .25s, color .25s;
+}
+@media (hover: hover) { .diff-nav:hover { background: var(--gold); color: var(--deep-green); } }
+.diff-nav svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.diff-prev { left: 0; } .diff-next { right: 0; }
+@media (max-width: 900px) { .diff-track .diff-item { flex-basis: calc((100% - 24px) / 2); } }
+@media (max-width: 560px) {
+    .diff-carousel { padding: 0 44px; }
+    .diff-track .diff-item { flex-basis: 100%; }
+    .diff-nav { width: 36px; height: 36px; }
+}

@@ -184,3 +184,60 @@ document.addEventListener('DOMContentLoaded', () => {
         window.addEventListener('load', start, { once: true });
     });
 });
+
+/* Diferenciais: carrossel infinito (setas, arrastar e teclado) */
+(function () {
+    document.querySelectorAll('.diff-carousel[data-loop]').forEach(function (car) {
+        var vp = car.querySelector('.diff-viewport');
+        var track = car.querySelector('.diff-track');
+        var originals = Array.prototype.slice.call(track.children);
+        var n = originals.length;
+        if (!n) return;
+        originals.forEach(function (el) { var c = el.cloneNode(true); c.setAttribute('aria-hidden', 'true'); track.appendChild(c); });
+        originals.slice().reverse().forEach(function (el) { var c = el.cloneNode(true); c.setAttribute('aria-hidden', 'true'); track.insertBefore(c, track.firstChild); });
+        var idx = n, busy = false;
+        function step() {
+            var a = track.children[0], b = track.children[1];
+            return b.getBoundingClientRect().left - a.getBoundingClientRect().left;
+        }
+        function place(anim, extra) {
+            track.style.transition = anim ? 'transform .55s cubic-bezier(.22,.8,.24,1)' : 'none';
+            track.style.transform = 'translate3d(' + (-idx * step() + (extra || 0)) + 'px,0,0)';
+        }
+        function go(d) { if (busy) return; busy = true; idx += d; place(true); }
+        track.addEventListener('transitionend', function (e) {
+            if (e.target !== track) return;
+            while (idx >= 2 * n) idx -= n;
+            while (idx < n) idx += n;
+            place(false); busy = false;
+        });
+        car.querySelector('.diff-prev').addEventListener('click', function () { go(-1); });
+        car.querySelector('.diff-next').addEventListener('click', function () { go(1); });
+        car.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowLeft') go(-1);
+            if (e.key === 'ArrowRight') go(1);
+        });
+        var x0 = null, dx = 0;
+        vp.addEventListener('pointerdown', function (e) {
+            if (busy) return;
+            x0 = e.clientX; dx = 0; vp.classList.add('dragging');
+            vp.setPointerCapture(e.pointerId);
+        });
+        vp.addEventListener('pointermove', function (e) {
+            if (x0 === null) return;
+            dx = e.clientX - x0; place(false, dx);
+        });
+        function end() {
+            if (x0 === null) return;
+            x0 = null; vp.classList.remove('dragging');
+            var s = step(), moved = Math.round(-dx / s);
+            if (moved === 0 && Math.abs(dx) > 40) moved = dx < 0 ? 1 : -1;
+            if (moved === 0) { place(true); return; }
+            busy = true; idx += moved; place(true);
+        }
+        vp.addEventListener('pointerup', end);
+        vp.addEventListener('pointercancel', end);
+        window.addEventListener('resize', function () { place(false); });
+        place(false);
+    });
+})();
